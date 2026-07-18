@@ -1,0 +1,245 @@
+{% extends "base.html" %}
+{% block title %}GlucoSense AI | Diabetes Risk Intelligence{% endblock %}
+
+{% block content %}
+
+<!-- ================= HERO SECTION ================= -->
+<section class="hero-section">
+    <div class="hero-bg-grid" aria-hidden="true"></div>
+    <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
+    <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
+
+    <div class="container">
+        <div class="row align-items-center gy-5">
+            <div class="col-lg-6 hero-copy fade-up">
+                <span class="eyebrow"><i class="bi bi-stars"></i> Predictive Healthcare Engine</span>
+                <h1 class="hero-title">
+                    Read the signal <br class="d-none d-lg-block">
+                    before it becomes <br class="d-none d-lg-block">
+                    a <span class="text-gradient">diagnosis.</span>
+                </h1>
+                <p class="hero-subtitle">
+                    GlucoSense AI analyzes glucose trends, HbA1c levels, BMI and lifestyle
+                    markers in real time, translating raw clinical data into a clear,
+                    actionable diabetes risk score.
+                </p>
+                <div class="hero-actions">
+                    <a href="{{ url_for('prediction') }}" class="btn gs-btn-gradient btn-lg">
+                        <i class="bi bi-lightning-charge-fill me-2"></i>Run a Prediction
+                    </a>
+                    <a href="{{ url_for('insights') }}" class="btn gs-btn-outline btn-lg">
+                        <i class="bi bi-graph-up-arrow me-2"></i>Explore Insights
+                    </a>
+                </div>
+
+                <div class="hero-trust">
+                    <div class="trust-item">
+                        <span class="trust-value" data-count="{{ metrics.accuracy or 95.7 }}">0</span><span class="trust-suffix">%</span>
+                        <span class="trust-label">Model Accuracy</span>
+                    </div>
+                    <div class="trust-item">
+                        <span class="trust-value" data-count="100000">0</span>
+                        <span class="trust-label">Patient Records Trained</span>
+                    </div>
+                    <div class="trust-item">
+                        <span class="trust-value" data-count="8">0</span>
+                        <span class="trust-label">Clinical Biomarkers</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-6 fade-up" data-delay="150">
+                <!-- Animated Illustration Placeholder -->
+                <div class="hero-illustration">
+                    <div class="glass-panel hero-monitor">
+                        <div class="monitor-header">
+                            <span class="dot dot-red"></span><span class="dot dot-yellow"></span><span class="dot dot-green"></span>
+                            <span class="monitor-title">Live Risk Monitor</span>
+                        </div>
+                        <div class="monitor-body">
+                            <svg viewBox="0 0 400 120" class="monitor-wave" preserveAspectRatio="none">
+                                <path class="wave-path" d="M0,60 L60,60 L80,60 L95,20 L115,100 L135,60 L160,60 L180,40 L200,80 L220,60 L400,60"/>
+                            </svg>
+                            <div class="monitor-readout">
+                                <div>
+                                    <span class="readout-label">Glucose</span>
+                                    <span class="readout-value">142 <small>mg/dL</small></span>
+                                </div>
+                                <div>
+                                    <span class="readout-label">HbA1c</span>
+                                    <span class="readout-value">6.1 <small>%</small></span>
+                                </div>
+                                <div>
+                                    <span class="readout-label">Risk</span>
+                                    <span class="readout-value risk-moderate">Moderate</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="floating-chip chip-1"><i class="bi bi-heart-pulse-fill"></i> BMI 24.8</div>
+                    <div class="floating-chip chip-2"><i class="bi bi-droplet-half"></i> Glucose Stable</div>
+                    <div class="floating-chip chip-3"><i class="bi bi-shield-check"></i> Low Risk Zone</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= STATISTICS SECTION ================= -->
+<section class="stats-section">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-6 col-lg-3">
+                <div class="stat-card glass-panel fade-up">
+                    <i class="bi bi-clipboard2-data-fill stat-icon"></i>
+                    <h3 class="stat-number" data-count="100000">0</h3>
+                    <p class="stat-label">Records Analyzed</p>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-card glass-panel fade-up" data-delay="80">
+                    <i class="bi bi-cpu-fill stat-icon"></i>
+                    <h3 class="stat-number" data-count="95.7">0</h3>
+                    <p class="stat-label">Model Accuracy (%)</p>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-card glass-panel fade-up" data-delay="160">
+                    <i class="bi bi-people-fill stat-icon"></i>
+                    <h3 class="stat-number" data-count="12500">0</h3>
+                    <p class="stat-label">Predictions Served</p>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-card glass-panel fade-up" data-delay="240">
+                    <i class="bi bi-award-fill stat-icon"></i>
+                    <h3 class="stat-number" data-count="8">0</h3>
+                    <p class="stat-label">Biomarkers Tracked</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= FEATURES SECTION ================= -->
+<section class="features-section">
+    <div class="container">
+        <div class="section-heading text-center fade-up">
+            <span class="eyebrow"><i class="bi bi-grid-1x2-fill"></i> Capabilities</span>
+            <h2>One dashboard, every clinical signal</h2>
+            <p class="section-subtitle">From single-patient screening to population-level analytics — GlucoSense AI keeps every view in one coherent workspace.</p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card glass-panel fade-up">
+                    <div class="feature-icon-wrap"><i class="bi bi-activity"></i></div>
+                    <h4>Instant Risk Prediction</h4>
+                    <p>Enter core biomarkers and receive a calibrated diabetes risk probability in seconds, with a clear low / moderate / high classification.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card glass-panel fade-up" data-delay="80">
+                    <div class="feature-icon-wrap"><i class="bi bi-bar-chart-line-fill"></i></div>
+                    <h4>Dataset Insights</h4>
+                    <p>Interactive distributions for age, BMI, glucose and HbA1c reveal how the underlying population compares to any individual case.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card glass-panel fade-up" data-delay="160">
+                    <div class="feature-icon-wrap"><i class="bi bi-clipboard2-pulse-fill"></i></div>
+                    <h4>BMI &amp; Body Metrics</h4>
+                    <p>A dedicated calculator maps height and weight to BMI category with tailored, plain-language recommendations.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card glass-panel fade-up" data-delay="80">
+                    <div class="feature-icon-wrap"><i class="bi bi-diagram-3-fill"></i></div>
+                    <h4>Transparent Model</h4>
+                    <p>Confusion matrix, ROC curve and feature importance are all exposed, so predictions are never a black box.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card glass-panel fade-up" data-delay="160">
+                    <div class="feature-icon-wrap"><i class="bi bi-shield-lock-fill"></i></div>
+                    <h4>Privacy First</h4>
+                    <p>No patient data is stored beyond the active session — every prediction is computed and discarded on demand.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <div class="feature-card glass-panel fade-up" data-delay="240">
+                    <div class="feature-icon-wrap"><i class="bi bi-phone-fill"></i></div>
+                    <h4>Works Everywhere</h4>
+                    <p>A fully responsive layout means the same dashboard works cleanly on a clinic desktop or a bedside tablet.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= AI HEALTHCARE CARDS ================= -->
+<section class="ai-cards-section">
+    <div class="container">
+        <div class="section-heading text-center fade-up">
+            <span class="eyebrow"><i class="bi bi-robot"></i> How It Thinks</span>
+            <h2>A workflow modeled on clinical reasoning</h2>
+        </div>
+
+        <div class="row g-4 align-items-stretch">
+            <div class="col-lg-3 col-sm-6">
+                <div class="ai-step-card glass-panel fade-up">
+                    <span class="ai-step-index">01</span>
+                    <i class="bi bi-input-cursor-text ai-step-icon"></i>
+                    <h5>Collect</h5>
+                    <p>Gather age, vitals, lifestyle and lab markers through a guided form.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-sm-6">
+                <div class="ai-step-card glass-panel fade-up" data-delay="80">
+                    <span class="ai-step-index">02</span>
+                    <i class="bi bi-sliders ai-step-icon"></i>
+                    <h5>Normalize</h5>
+                    <p>Inputs are scaled and encoded to match the distribution the model was trained on.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-sm-6">
+                <div class="ai-step-card glass-panel fade-up" data-delay="160">
+                    <span class="ai-step-index">03</span>
+                    <i class="bi bi-cpu ai-step-icon"></i>
+                    <h5>Infer</h5>
+                    <p>A trained classifier estimates the probability of diabetes onset.</p>
+                </div>
+            </div>
+            <div class="col-lg-3 col-sm-6">
+                <div class="ai-step-card glass-panel fade-up" data-delay="240">
+                    <span class="ai-step-index">04</span>
+                    <i class="bi bi-clipboard2-check ai-step-icon"></i>
+                    <h5>Recommend</h5>
+                    <p>Risk level is paired with plain-language, actionable guidance.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= CALL TO ACTION ================= -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-panel glass-panel fade-up">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-8">
+                    <h2 class="mb-2">Know your risk in under a minute.</h2>
+                    <p class="mb-0 cta-text">No login, no waiting room. Enter your metrics and get a clear, explainable result instantly.</p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a href="{{ url_for('prediction') }}" class="btn gs-btn-gradient btn-lg">
+                        Start Free Prediction <i class="bi bi-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}BMI Calculator | GlucoSense AI{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <span class="eyebrow"><i class="bi bi-clipboard2-pulse-fill"></i> Body Metrics</span>
+        <h1 class="page-hero-title">BMI Calculator</h1>
+        <p class="page-hero-subtitle">Body Mass Index is one of the strongest simple predictors used alongside glucose and HbA1c. Calculate yours in seconds.</p>
+    </div>
+</section>
+
+<section class="bmi-section">
+    <div class="container">
+        <div class="row g-4 justify-content-center">
+
+            <!-- ============ BMI FORM ============ -->
+            <div class="col-lg-5">
+                <div class="glass-panel form-panel fade-up">
+                    <div class="panel-heading">
+                        <i class="bi bi-rulers"></i>
+                        <h4>Enter Your Measurements</h4>
+                    </div>
+
+                    <form id="bmiForm" class="gs-form needs-validation" novalidate>
+                        <div class="mb-3">
+                            <label for="heightUnit" class="form-label">Height Unit</label>
+                            <div class="gs-toggle-group w-100" role="group" aria-label="Height unit">
+                                <input type="radio" class="btn-check" name="heightUnit" id="unitCm" value="cm" checked>
+                                <label class="btn gs-toggle-btn flex-fill" for="unitCm">Centimeters</label>
+
+                                <input type="radio" class="btn-check" name="heightUnit" id="unitFtIn" value="ftin">
+                                <label class="btn gs-toggle-btn flex-fill" for="unitFtIn">Feet / Inches</label>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="height" class="form-label">Height <span class="unit-tag">cm</span></label>
+                            <input type="number" class="form-control gs-input" id="height" name="height" min="50" max="250" step="0.1" placeholder="e.g. 172" required>
+                            <div class="invalid-feedback">Enter a valid height.</div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="weight" class="form-label">Weight <span class="unit-tag">kg</span></label>
+                            <input type="number" class="form-control gs-input" id="weight" name="weight" min="10" max="400" step="0.1" placeholder="e.g. 68" required>
+                            <div class="invalid-feedback">Enter a valid weight.</div>
+                        </div>
+
+                        <button type="submit" class="btn gs-btn-gradient btn-lg w-100" id="calculateBtn">
+                            <i class="bi bi-calculator-fill me-2"></i>Calculate BMI
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- ============ BMI RESULT ============ -->
+            <div class="col-lg-6">
+                <div class="glass-panel result-panel fade-up" data-delay="120">
+                    <div class="panel-heading">
+                        <i class="bi bi-speedometer2"></i>
+                        <h4>Your BMI Result</h4>
+                    </div>
+
+                    <div class="result-placeholder" id="bmiPlaceholder">
+                        <i class="bi bi-clipboard2-data result-placeholder-icon"></i>
+                        <p>Enter your height and weight to see your BMI breakdown here.</p>
+                    </div>
+
+                    <div class="result-content d-none" id="bmiContent">
+
+                        <div class="bmi-result-hero">
+                            <span class="bmi-number" id="bmiValue">0.0</span>
+                            <span class="bmi-number-label">kg/m²</span>
+                        </div>
+
+                        <!-- BMI Category -->
+                        <div class="bmi-scale">
+                            <div class="bmi-scale-track">
+                                <div class="bmi-scale-marker" id="bmiMarker"></div>
+                            </div>
+                            <div class="bmi-scale-labels">
+                                <span>Underweight</span>
+                                <span>Normal</span>
+                                <span>Overweight</span>
+                                <span>Obese</span>
+                            </div>
+                        </div>
+
+                        <div class="risk-level-card" id="bmiCategoryCard">
+                            <i class="bi bi-clipboard2-check risk-level-icon"></i>
+                            <div>
+                                <span class="risk-level-label">BMI Category</span>
+                                <span class="risk-level-value" id="bmiCategoryValue">—</span>
+                            </div>
+                        </div>
+
+                        <!-- Recommendation Card -->
+                        <div class="recommendation-card">
+                            <div class="panel-heading">
+                                <i class="bi bi-clipboard2-check-fill"></i>
+                                <h6>Recommendation</h6>
+                            </div>
+                            <p id="bmiRecommendationText">Your personalized recommendation will appear here after calculation.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+{% block title %}Model Performance | GlucoSense AI{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <span class="eyebrow"><i class="bi bi-cpu-fill"></i> Model Transparency</span>
+        <h1 class="page-hero-title">Model Performance</h1>
+        <p class="page-hero-subtitle">GlucoSense AI runs on a Random Forest Classifier (default parameters, no cross-validation / hyperparameter tuning applied), evaluated on an untouched 20% test split. Here's exactly how it performs.</p>
+    </div>
+</section>
+
+<section class="performance-section">
+    <div class="container">
+
+        {% if not metrics %}
+        <div class="alert gs-alert gs-alert-info mb-4" role="alert">
+            <i class="bi bi-info-circle-fill me-2"></i>
+            Metrics file not found. Run <code>python generate_assets.py</code> from the project root to regenerate these numbers and charts.
+        </div>
+        {% endif %}
+
+        <!-- ============ METRIC CARDS ============ -->
+        <div class="row g-4">
+            <div class="col-6 col-lg">
+                <div class="metric-card glass-panel fade-up">
+                    <i class="bi bi-bullseye metric-icon"></i>
+                    <h3 class="stat-number" data-count="{{ metrics.accuracy or 0 }}">0<span class="metric-suffix">%</span></h3>
+                    <p class="stat-label">Accuracy</p>
+                </div>
+            </div>
+            <div class="col-6 col-lg">
+                <div class="metric-card glass-panel fade-up" data-delay="60">
+                    <i class="bi bi-crosshair metric-icon"></i>
+                    <h3 class="stat-number" data-count="{{ metrics.precision or 0 }}">0<span class="metric-suffix">%</span></h3>
+                    <p class="stat-label">Precision</p>
+                </div>
+            </div>
+            <div class="col-6 col-lg">
+                <div class="metric-card glass-panel fade-up" data-delay="120">
+                    <i class="bi bi-arrow-repeat metric-icon"></i>
+                    <h3 class="stat-number" data-count="{{ metrics.recall or 0 }}">0<span class="metric-suffix">%</span></h3>
+                    <p class="stat-label">Recall</p>
+                </div>
+            </div>
+            <div class="col-6 col-lg">
+                <div class="metric-card glass-panel fade-up" data-delay="180">
+                    <i class="bi bi-layers metric-icon"></i>
+                    <h3 class="stat-number" data-count="{{ metrics.f1_score or 0 }}">0<span class="metric-suffix">%</span></h3>
+                    <p class="stat-label">F1 Score</p>
+                </div>
+            </div>
+            <div class="col-6 col-lg">
+                <div class="metric-card glass-panel fade-up" data-delay="240">
+                    <i class="bi bi-graph-up metric-icon"></i>
+                    <h3 class="stat-number" data-count="{{ metrics.roc_auc or 0 }}">0<span class="metric-suffix">%</span></h3>
+                    <p class="stat-label">ROC AUC</p>
+                </div>
+            </div>
+        </div>
+
+        <p class="text-center chart-insight-text mt-3">
+            Precision and recall are lower than accuracy because diabetes is a minority class (~8.8% of records) --
+            accuracy alone would look good even for a model that predicted "non-diabetic" every time, which is
+            exactly why these additional metrics are tracked.
+        </p>
+
+        <!-- ============ EVALUATION CHARTS ============ -->
+        <div class="row g-4 mt-1">
+
+            <div class="col-lg-6">
+                <div class="glass-panel chart-card fade-up">
+                    <div class="panel-heading">
+                        <i class="bi bi-grid-3x3-gap-fill"></i>
+                        <h5>Confusion Matrix</h5>
+                    </div>
+                    <div class="chart-img-wrap">
+                        <img src="{{ url_for('static', filename='img/performance/confusion_matrix.png') }}" alt="Confusion matrix" loading="lazy">
+                    </div>
+                    {% if metrics.confusion_matrix %}
+                    <p class="chart-insight-text">
+                        {{ metrics.confusion_matrix[1][1] }} true diabetics correctly caught,
+                        {{ metrics.confusion_matrix[1][0] }} missed (false negatives),
+                        {{ metrics.confusion_matrix[0][1] }} false alarms on non-diabetic patients.
+                    </p>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="glass-panel chart-card fade-up" data-delay="80">
+                    <div class="panel-heading">
+                        <i class="bi bi-graph-up-arrow"></i>
+                        <h5>ROC Curve</h5>
+                    </div>
+                    <div class="chart-img-wrap">
+                        <img src="{{ url_for('static', filename='img/performance/roc_curve.png') }}" alt="ROC curve" loading="lazy">
+                    </div>
+                    <p class="chart-insight-text">A curve that hugs the top-left corner (and a ROC AUC near 96%) shows the model separates diabetic from non-diabetic patients well across every decision threshold.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="glass-panel chart-card fade-up">
+                    <div class="panel-heading">
+                        <i class="bi bi-bar-chart-steps"></i>
+                        <h5>Feature Importance</h5>
+                    </div>
+                    <div class="chart-img-wrap">
+                        <img src="{{ url_for('static', filename='img/performance/feature_importance.png') }}" alt="Feature importance chart" loading="lazy">
+                    </div>
+                    <p class="chart-insight-text">HbA1c level and blood glucose level dominate the model's decisions, followed by age and BMI -- matching the strongest correlations found during EDA.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="glass-panel chart-card fade-up" data-delay="80">
+                    <div class="panel-heading">
+                        <i class="bi bi-file-earmark-text-fill"></i>
+                        <h5>Model Summary</h5>
+                    </div>
+                    <ul class="model-summary-list">
+                        <li><span>Algorithm</span><strong>Random Forest Classifier</strong></li>
+                        <li><span>Hyperparameters</span><strong>Scikit-learn defaults</strong></li>
+                        <li><span>Training Set Size</span><strong>{{ '{:,}'.format(metrics.train_size) if metrics.train_size else '—' }} records</strong></li>
+                        <li><span>Test Set Size</span><strong>{{ '{:,}'.format(metrics.test_size) if metrics.test_size else '—' }} records</strong></li>
+                        <li><span>Engineered Features</span><strong>{{ metrics.n_features or '—' }} (one-hot + age groups)</strong></li>
+                        <li><span>Class Balancing</span><strong>SMOTE (train set only)</strong></li>
+                        <li><span>Cross Validation</span><strong>Not used for this model</strong></li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+{% endblock %}

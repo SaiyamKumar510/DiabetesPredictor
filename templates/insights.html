@@ -1,0 +1,217 @@
+{% extends "base.html" %}
+{% block title %}Dataset Insights | GlucoSense AI{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <span class="eyebrow"><i class="bi bi-bar-chart-line-fill"></i> Dataset Insights</span>
+        <h1 class="page-hero-title">Population Analytics</h1>
+        <p class="page-hero-subtitle">15 exploratory charts, generated directly from the training dataset (<code>diabetes_prediction_dataset.csv</code>), following the Univariate → Bivariate → Multivariate analysis used while building the model.</p>
+    </div>
+</section>
+
+<section class="insights-section">
+    <div class="container">
+
+        <!-- ============ DATASET STATISTICS CARDS ============ -->
+        <div class="row g-4 mb-2">
+            <div class="col-6 col-lg-3">
+                <div class="stat-card glass-panel fade-up">
+                    <i class="bi bi-database-fill-check stat-icon"></i>
+                    <h3 class="stat-number" data-count="{{ dataset.total_records or 0 }}">0</h3>
+                    <p class="stat-label">Total Records (deduplicated)</p>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-card glass-panel fade-up" data-delay="80">
+                    <i class="bi bi-person-fill stat-icon"></i>
+                    <h3 class="stat-number" data-count="{{ dataset.average_age or 0 }}">0</h3>
+                    <p class="stat-label">Average Age</p>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-card glass-panel fade-up" data-delay="160">
+                    <i class="bi bi-clipboard2-pulse stat-icon"></i>
+                    <h3 class="stat-number" data-count="{{ dataset.average_bmi or 0 }}">0</h3>
+                    <p class="stat-label">Average BMI</p>
+                </div>
+            </div>
+            <div class="col-6 col-lg-3">
+                <div class="stat-card glass-panel fade-up" data-delay="240">
+                    <i class="bi bi-exclamation-diamond-fill stat-icon"></i>
+                    <h3 class="stat-number" data-count="{{ dataset.diabetes_prevalence or 0 }}">0</h3>
+                    <p class="stat-label">Diabetes Prevalence (%)</p>
+                </div>
+            </div>
+        </div>
+
+        {% if not dataset %}
+        <div class="alert gs-alert gs-alert-info mt-3" role="alert">
+            <i class="bi bi-info-circle-fill me-2"></i>
+            Metrics file not found. Run <code>python generate_assets.py</code> from the project root to regenerate the charts and statistics below.
+        </div>
+        {% endif %}
+
+        <!-- ============ EDA CHART GRID (15 charts, UBM structure) ============ -->
+        <div class="section-heading fade-up mt-5">
+            <span class="eyebrow"><i class="bi bi-diagram-3-fill"></i> Univariate Analysis</span>
+            <h2>How each variable looks on its own</h2>
+        </div>
+        <div class="row g-4 mt-1">
+
+            <div class="col-lg-6">
+                <div class="glass-panel chart-card fade-up">
+                    <div class="panel-heading"><i class="bi bi-bar-chart-fill"></i><h5>1. Target Distribution</h5></div>
+                    <div class="chart-img-wrap"><img src="{{ url_for('static', filename='img/eda/chart_01.png') }}" alt="Distribution of diabetes cases" loading="lazy"></div>
+                    <p class="chart-question">Is the target column balanced or imbalanced?</p>
+                    <p class="chart-insight-text">Non-diabetic patients heavily outnumber diabetic ones. This class imbalance is why SMOTE oversampling was applied before training.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="glass-panel chart-card fade-up" data-delay="80">
+                    <div class="panel-heading"><i class="bi bi-bar-chart-fill"></i><h5>2. Age Distribution</h5></div>
+                    <div class="chart-img-wrap"><img src="{{ url_for('static', filename='img/eda/chart_02.png') }}" alt="Distribution of patient age" loading="lazy"></div>
+                    <p class="chart-question">What is the age distribution of patients?</p>
+                    <p class="chart-insight-text">Age is spread broadly across the population, which matters because age is one of the strongest known diabetes risk factors.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="glass-panel chart-card fade-up">
+                    <div class="panel-heading"><i class="bi bi-bar-chart-fill"></i><h5>3. BMI Distribution</h5></div>
+                    <div class="chart-img-wrap"><img src="{{ url_for('static', filename='img/eda/chart_03.png') }}" alt="Distribution of BMI" loading="lazy"></div>
+                    <p class="chart-question">How is BMI distributed, and are there signs of obesity?</p>
+                    <p class="chart-insight-text">BMI is right-skewed with a long tail of overweight/obese patients, a major modifiable risk factor for Type 2 diabetes.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="glass-panel chart-card fade-up" data-delay="80">
+                    <div class="panel-heading"><i class="bi bi-droplet-half"></i><h5>4. Blood Glucose Distribution</h5></div>
+                    <div class="chart-img-wrap"><img src="{{ url_for('static', filename='img/eda/chart_04.png') }}" alt="Distribution of blood glucose levels" loading="lazy"></div>
+                    <p class="chart-question">Are there unusually high glucose values in the dataset?</p>
+                    <p class="chart-insight-text">Most readings cluster in a normal range, with a visible cluster of elevated values flagging at-risk patients.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="glass-panel chart-card fade-up">
+                    <div class="panel-heading"><i class="bi bi-droplet-fill"></i><h5>5. HbA1c Distribution</h5></div>
+                    <div class="chart-img-wrap"><img src="{{ url_for('static', filename='img/eda/chart_05.png') }}" alt="Distribution of HbA1c levels" loading="lazy"></div>
+                    <p class="chart-question">Do HbA1c levels show signs of long-term blood sugar abnormalities?</p>
+                    <p class="chart-insight-text">HbA1c reflects average glucose control over 2-3 months and is one of the most reliable diagnostic markers in the dataset.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="glass-panel chart-card fade-up" data-delay="80">
+                    <div class="panel-heading"><i class="bi bi-pie-chart-fill"></i><h5>6. Gender vs. Diabetes</h5></div>
+                    <div class="chart-img-wrap"><img src="{{ url_for('static', filename='img/eda/chart_06.png') }}" alt="Diabetes distribution by gender" loading="lazy"></div>
+                    <p class="chart-question">Does diabetes prevalence differ by gender?</p>
+                    <p class="chart-insight-text">Both male and female groups follow the same overall imbalance, with no dramatic gender-driven gap.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="section-heading fade-up mt-5">
+            <span class="eyebrow"><i class="bi bi-bounding-box-circles"></i> Bivariate Analysis</span>
+            <h2>How each variable relates to diabetes</h2>
+        </div>
+        <div class="row g-4 mt-1">
+
+            <div class="col-lg-6">
+                <div class="glass-panel chart-card fade-up">
+                    <div class="panel-heading"><i class="bi bi-bar-chart-steps"></i><h5>7. Smoking History vs. Diabetes</h5></div>
+                    <div class="chart-img-wrap"><img src="{{ url_for('static', filename='img/eda/chart_07.png') }}" alt="Diabetes distribution by smoking history" loading="lazy"></div>
+                    <p class="chart-question">Does smoking history influence diabetes prevalence?</p>
+                    <p class="chart-insight-text">Current and former smokers show a visibly higher diabetic share than the "never" category, matching known lifestyle risk patterns.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="glass-panel chart-card fade-up" data-delay="80">
+                    <div class="panel-heading"><i class="bi bi-heart-pulse"></i><h5>8. Hypertension vs. Diabetes</h5></div>
+                    <div class="chart-img-wrap"><img src="{{ url_for('static', filename='img/eda/chart_08.png') }}" alt="Diabetes distribution by hypertension status" loading="lazy"></div>
+                    <p class="chart-question">Are hypertensive patients more likely to have diabetes?</p>
+                    <p class="chart-insight-text">Among hypertensive patients the diabetic proportion is clearly higher than among non-hypertensive patients.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="glass-panel chart-card fade-up">
+                    <div class="panel-heading"><i class="bi bi-activity"></i><h5>9. Heart Disease vs. Diabetes</h5></div>
+                    <div class="chart-img-wrap"><img src="{{ url_for('static', filename='img/eda/chart_09.png') }}" alt="Diabetes distribution by heart disease status" loading="lazy"></div>
+                    <p class="chart-question">Do patients with heart disease show higher diabetes rates?</p>
+                    <p class="chart-insight-text">Heart disease and diabetes co-occur more than chance would suggest, consistent with shared metabolic risk factors.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="glass-panel chart-card fade-up" data-delay="80">
+                    <div class="panel-heading"><i class="bi bi-box-fill"></i><h5>10. Age by Diabetes Status</h5></div>
+                    <div class="chart-img-wrap"><img src="{{ url_for('static', filename='img/eda/chart_10.png') }}" alt="Age distribution by diabetes status" loading="lazy"></div>
+                    <p class="chart-question">Do diabetic patients tend to be older?</p>
+                    <p class="chart-insight-text">Diabetic patients skew markedly older (median ≈ 62) than non-diabetic patients (median ≈ 40), with a few young outliers.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="glass-panel chart-card fade-up">
+                    <div class="panel-heading"><i class="bi bi-box-fill"></i><h5>11. BMI by Diabetes Status</h5></div>
+                    <div class="chart-img-wrap"><img src="{{ url_for('static', filename='img/eda/chart_11.png') }}" alt="BMI distribution by diabetes status" loading="lazy"></div>
+                    <p class="chart-question">Do diabetic patients have higher BMI on average?</p>
+                    <p class="chart-insight-text">The diabetic group's BMI box sits noticeably higher, reinforcing BMI as a key modifiable risk factor.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="glass-panel chart-card fade-up" data-delay="80">
+                    <div class="panel-heading"><i class="bi bi-box-fill"></i><h5>12. Blood Glucose by Diabetes Status</h5></div>
+                    <div class="chart-img-wrap"><img src="{{ url_for('static', filename='img/eda/chart_12.png') }}" alt="Blood glucose distribution by diabetes status" loading="lazy"></div>
+                    <p class="chart-question">Do diabetic patients have higher glucose readings?</p>
+                    <p class="chart-insight-text">Diabetic patients show a wider spread reaching much higher glucose values, one of the strongest single predictors available.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="glass-panel chart-card fade-up">
+                    <div class="panel-heading"><i class="bi bi-box-fill"></i><h5>13. HbA1c by Diabetes Status</h5></div>
+                    <div class="chart-img-wrap"><img src="{{ url_for('static', filename='img/eda/chart_13.png') }}" alt="HbA1c distribution by diabetes status" loading="lazy"></div>
+                    <p class="chart-question">Do diabetic patients show higher HbA1c levels?</p>
+                    <p class="chart-insight-text">The two groups separate cleanly here, making HbA1c one of the most discriminating features in the dataset.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="section-heading fade-up mt-5">
+            <span class="eyebrow"><i class="bi bi-grid-3x3-gap-fill"></i> Multivariate Analysis</span>
+            <h2>How the features relate to each other</h2>
+        </div>
+        <div class="row g-4 mt-1 mb-4">
+
+            <div class="col-lg-6">
+                <div class="glass-panel chart-card fade-up">
+                    <div class="panel-heading"><i class="bi bi-grid-3x3-gap-fill"></i><h5>14. Correlation Heatmap</h5></div>
+                    <div class="chart-img-wrap"><img src="{{ url_for('static', filename='img/eda/chart_14.png') }}" alt="Correlation heatmap of numerical features" loading="lazy"></div>
+                    <p class="chart-question">Which numerical features correlate most with diabetes and each other?</p>
+                    <p class="chart-insight-text">Blood glucose (0.42) and HbA1c (0.41) correlate most with diabetes; no predictor pair is close to ±0.8, so multicollinearity isn't a major concern.</p>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="glass-panel chart-card fade-up" data-delay="80">
+                    <div class="panel-heading"><i class="bi bi-scatter-chart"></i><h5>15. Pair Plot</h5></div>
+                    <div class="chart-img-wrap"><img src="{{ url_for('static', filename='img/eda/chart_15.png') }}" alt="Pair plot of key numerical features" loading="lazy"></div>
+                    <p class="chart-question">How do age, BMI, HbA1c and glucose jointly separate diabetic patients?</p>
+                    <p class="chart-insight-text">Diabetic cases (shown in a different hue) cluster toward higher glucose, HbA1c, age and BMI across every pairwise view, confirming these as the model's strongest signals.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+{% endblock %}

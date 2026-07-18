@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}GlucoSense AI | Diabetes Risk Intelligence{% endblock %}</title>
+    <meta name="description" content="GlucoSense AI — a premium AI healthcare dashboard for diabetes risk prediction, BMI insights and dataset analytics.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <!-- Custom Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+    <!-- ================= PRELOADER (optional pulse) ================= -->
+    <div class="page-pulse-line" aria-hidden="true">
+        <svg viewBox="0 0 1200 40" preserveAspectRatio="none">
+            <path class="pulse-path" d="M0,20 L280,20 L305,20 L320,4 L338,36 L356,20 L380,20 L1200,20" />
+        </svg>
+    </div>
+
+    <!-- ================= NAVBAR ================= -->
+    <nav class="navbar navbar-expand-lg gs-navbar fixed-top" id="mainNavbar">
+        <div class="container">
+            <a class="navbar-brand gs-brand" href="{{ url_for('index') }}">
+                <span class="brand-mark">
+                    <svg width="34" height="34" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="17" cy="17" r="16" class="brand-ring"/>
+                        <path d="M4 17 H11 L13.5 9 L17.5 25 L20 17 H30" class="brand-pulse"/>
+                    </svg>
+                </span>
+                <span class="brand-text">Gluco<span class="brand-accent">Sense</span> <small>AI</small></span>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent" aria-controls="navContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="bi bi-list"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navContent">
+                <ul class="navbar-nav mx-auto gs-nav-links">
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('index') }}"><i class="bi bi-house-door"></i> Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('prediction') }}"><i class="bi bi-activity"></i> Prediction</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('insights') }}"><i class="bi bi-bar-chart-line"></i> Insights</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('bmi') }}"><i class="bi bi-clipboard2-pulse"></i> BMI</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('performance') }}"><i class="bi bi-cpu"></i> Model</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ url_for('about') }}"><i class="bi bi-info-circle"></i> About</a></li>
+                </ul>
+
+                <div class="d-flex align-items-center gs-nav-actions">
+                    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" type="button">
+                        <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+                    </button>
+                    <a href="{{ url_for('prediction') }}" class="btn gs-btn-gradient btn-sm ms-3">
+                        Check Risk <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= FLASH MESSAGES ================= -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="container gs-flash-container">
+            {% for category, message in messages %}
+            <div class="alert gs-alert gs-alert-{{ 'error' if category == 'error' else category }} alert-dismissible fade show" role="alert">
+                <i class="bi {{ 'bi-exclamation-triangle-fill' if category == 'error' else 'bi-info-circle-fill' }} me-2"></i>
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- ================= PAGE CONTENT ================= -->
+    <main class="gs-main">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="gs-footer">
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-4">
+                    <a class="navbar-brand gs-brand mb-3 d-inline-flex" href="{{ url_for('index') }}">
+                        <span class="brand-mark">
+                            <svg width="30" height="30" viewBox="0 0 34 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="17" cy="17" r="16" class="brand-ring"/>
+                                <path d="M4 17 H11 L13.5 9 L17.5 25 L20 17 H30" class="brand-pulse"/>
+                            </svg>
+                        </span>
+                        <span class="brand-text">Gluco<span class="brand-accent">Sense</span> <small>AI</small></span>
+                    </a>
+                    <p class="footer-desc">
+                        A clinical-grade, AI-assisted early warning system for diabetes risk —
+                        built to make preventive health signals legible before symptoms appear.
+                    </p>
+                    <div class="footer-socials">
+                        <a href="https://github.com/SaiyamKumar510" aria-label="GitHub"><i class="bi bi-github"></i></a>
+                        <a href="https://www.linkedin.com/in/saiyam-kumar-0b8933324?utm_source=share_via&utm_content=profile&utm_medium=member_android" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                        <a href="https://x.com/SaiyamKumar18" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+                        <a href="saiyam209.sk@gmail.com" aria-label="Email"><i class="bi bi-envelope-fill"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-lg-2 col-6">
+                    <h6 class="footer-heading">Navigate</h6>
+                    <ul class="footer-links">
+                        <li><a href="{{ url_for('index') }}">Home</a></li>
+                        <li><a href="{{ url_for('prediction') }}">Prediction</a></li>
+                        <li><a href="{{ url_for('insights') }}">Insights</a></li>
+                        <li><a href="{{ url_for('bmi') }}">BMI Calculator</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2 col-6">
+                    <h6 class="footer-heading">Project</h6>
+                    <ul class="footer-links">
+                        <li><a href="{{ url_for('performance') }}">Model Performance</a></li>
+                        <li><a href="{{ url_for('about') }}">About</a></li>
+                        <li><a href="#">Dataset</a></li>
+                        <li><a href="#">Documentation</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4">
+                    <h6 class="footer-heading">Disclaimer</h6>
+                    <p class="footer-desc small">
+                        GlucoSense AI provides statistical risk estimates for educational purposes only
+                        and is not a substitute for professional medical diagnosis. Always consult a
+                        qualified healthcare provider.
+                    </p>
+                </div>
+            </div>
+
+            <hr class="footer-divider">
+
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+                <p class="mb-0 copyright">© <span id="currentYear"></span> GlucoSense AI. All rights reserved.</p>
+                <p class="mb-0 copyright">Designed &amp; engineered with <i class="bi bi-heart-fill text-danger"></i> for preventive healthcare.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= BACK TO TOP ================= -->
+    <button id="backToTop" class="back-to-top" aria-label="Back to top">
+        <i class="bi bi-arrow-up"></i>
+    </button>
+
+    <!-- ================= TOAST CONTAINER ================= -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer"></div>
+
+    <!-- Bootstrap Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom Script -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

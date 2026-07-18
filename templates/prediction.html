@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+{% block title %}Prediction | GlucoSense AI{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <span class="eyebrow"><i class="bi bi-activity"></i> Risk Prediction</span>
+        <h1 class="page-hero-title">Diabetes Risk Prediction</h1>
+        <p class="page-hero-subtitle">Enter the biomarkers below. Every field mirrors a real clinical intake — the model reads the whole picture, not just one number.</p>
+    </div>
+</section>
+
+<section class="prediction-section">
+    <div class="container">
+        <div class="row g-4">
+
+            <!-- ============ PREDICTION FORM ============ -->
+            <div class="col-lg-7">
+                <div class="glass-panel form-panel fade-up">
+                    <div class="panel-heading">
+                        <i class="bi bi-clipboard2-pulse-fill"></i>
+                        <h4>Patient Biomarkers</h4>
+                    </div>
+
+                    <form id="predictionForm" class="gs-form needs-validation" method="POST" action="{{ url_for('prediction') }}" novalidate>
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+                                <label for="gender" class="form-label">Gender</label>
+                                <select class="form-select gs-input" id="gender" name="gender" required>
+                                    <option value="" {% if not form_data or not form_data.gender %}selected{% endif %} disabled>Select gender</option>
+                                    <option value="female" {% if form_data and form_data.gender == 'female' %}selected{% endif %}>Female</option>
+                                    <option value="male" {% if form_data and form_data.gender == 'male' %}selected{% endif %}>Male</option>
+                                    <option value="other" {% if form_data and form_data.gender == 'other' %}selected{% endif %}>Other</option>
+                                </select>
+                                <div class="invalid-feedback">Please select a gender.</div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="age" class="form-label">Age <span class="unit-tag">years</span></label>
+                                <input type="number" class="form-control gs-input" id="age" name="age" min="1" max="120" step="1" placeholder="e.g. 45" value="{{ form_data.age if form_data else '' }}" required>
+                                <div class="invalid-feedback">Enter a valid age (1–120).</div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label d-block">Hypertension</label>
+                                <div class="gs-toggle-group" role="group" aria-label="Hypertension">
+                                    <input type="radio" class="btn-check" name="hypertension" id="hypertensionNo" value="0" {% if not form_data or form_data.hypertension != '1' %}checked{% endif %}>
+                                    <label class="btn gs-toggle-btn" for="hypertensionNo">No</label>
+
+                                    <input type="radio" class="btn-check" name="hypertension" id="hypertensionYes" value="1" {% if form_data and form_data.hypertension == '1' %}checked{% endif %}>
+                                    <label class="btn gs-toggle-btn" for="hypertensionYes">Yes</label>
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label d-block">Heart Disease</label>
+                                <div class="gs-toggle-group" role="group" aria-label="Heart Disease">
+                                    <input type="radio" class="btn-check" name="heartDisease" id="heartDiseaseNo" value="0" {% if not form_data or form_data.heart_disease != '1' %}checked{% endif %}>
+                                    <label class="btn gs-toggle-btn" for="heartDiseaseNo">No</label>
+
+                                    <input type="radio" class="btn-check" name="heartDisease" id="heartDiseaseYes" value="1" {% if form_data and form_data.heart_disease == '1' %}checked{% endif %}>
+                                    <label class="btn gs-toggle-btn" for="heartDiseaseYes">Yes</label>
+                                </div>
+                            </div>
+
+                            <div class="col-md-12">
+                                <label for="smokingHistory" class="form-label">Smoking History</label>
+                                <select class="form-select gs-input" id="smokingHistory" name="smokingHistory" required>
+                                    <option value="" {% if not form_data or not form_data.smoking_history %}selected{% endif %} disabled>Select smoking history</option>
+                                    <option value="never" {% if form_data and form_data.smoking_history == 'never' %}selected{% endif %}>Never</option>
+                                    <option value="former" {% if form_data and form_data.smoking_history == 'former' %}selected{% endif %}>Former</option>
+                                    <option value="current" {% if form_data and form_data.smoking_history == 'current' %}selected{% endif %}>Current</option>
+                                    <option value="not_current" {% if form_data and form_data.smoking_history == 'not_current' %}selected{% endif %}>Not Currently</option>
+                                    <option value="ever" {% if form_data and form_data.smoking_history == 'ever' %}selected{% endif %}>Ever</option>
+                                    <option value="no_info" {% if form_data and form_data.smoking_history == 'no_info' %}selected{% endif %}>No Info</option>
+                                </select>
+                                <div class="invalid-feedback">Please select smoking history.</div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="bmi" class="form-label">BMI <span class="unit-tag">kg/m²</span></label>
+                                <input type="number" class="form-control gs-input" id="bmi" name="bmi" min="10" max="70" step="0.1" placeholder="e.g. 24.5" value="{{ form_data.bmi if form_data else '' }}" required>
+                                <div class="invalid-feedback">Enter a valid BMI (10–70).</div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label for="hba1c" class="form-label">HbA1c Level <span class="unit-tag">%</span></label>
+                                <input type="number" class="form-control gs-input" id="hba1c" name="hba1c" min="3" max="20" step="0.1" placeholder="e.g. 5.7" value="{{ form_data.HbA1c_level if form_data else '' }}" required>
+                                <div class="invalid-feedback">Enter a valid HbA1c level (3–20).</div>
+                            </div>
+
+                            <div class="col-md-12">
+                                <label for="glucose" class="form-label">Blood Glucose Level <span class="unit-tag">mg/dL</span></label>
+                                <input type="number" class="form-control gs-input" id="glucose" name="glucose" min="50" max="400" step="1" placeholder="e.g. 130" value="{{ form_data.blood_glucose_level if form_data else '' }}" required>
+                                <div class="invalid-feedback">Enter a valid blood glucose level (50–400).</div>
+                            </div>
+
+                        </div>
+
+                        <button type="submit" class="btn gs-btn-gradient btn-lg w-100 mt-4" id="predictBtn">
+                            <i class="bi bi-lightning-charge-fill me-2"></i>Predict Risk
+                        </button>
+                        <p class="form-note"><i class="bi bi-lock-fill"></i> Your data stays in this session and is never stored.</p>
+                    </form>
+                </div>
+            </div>
+
+            <!-- ============ RESULT PANEL ============ -->
+            <div class="col-lg-5">
+                <div class="glass-panel result-panel fade-up" data-delay="120" id="resultPanel">
+                    <div class="panel-heading">
+                        <i class="bi bi-graph-up-arrow"></i>
+                        <h4>Prediction Result</h4>
+                    </div>
+
+                    <div class="result-placeholder{% if result %} d-none{% endif %}" id="resultPlaceholder">
+                        <i class="bi bi-clipboard2-data result-placeholder-icon"></i>
+                        <p>Fill the form and run a prediction to see the risk assessment here.</p>
+                    </div>
+
+                    <div class="result-content{% if not result %} d-none{% endif %}" id="resultContent">
+
+                        <!-- Probability Gauge -->
+                        <div class="probability-gauge">
+                            <svg viewBox="0 0 200 110" class="gauge-svg">
+                                <path d="M10,100 A90,90 0 0,1 190,100" class="gauge-track"/>
+                                <path d="M10,100 A90,90 0 0,1 190,100" class="gauge-fill" id="gaugeFill"
+                                      {% if result %}
+                                      style="stroke-dashoffset: {{ (220 - (220 * result.probability / 100)) | round(2) }}; stroke: {{ '#10B981' if result.risk_level == 'Low' else ('#F59E0B' if result.risk_level == 'Moderate' else '#EF4444') }};"
+                                      {% endif %}/>
+                            </svg>
+                            <div class="gauge-center">
+                                <span class="gauge-value" id="probabilityValue">{{ result.probability if result else 0 }}%</span>
+                                <span class="gauge-label">Risk Probability</span>
+                            </div>
+                        </div>
+
+                        <!-- Risk Level Card -->
+                        <div class="risk-level-card {% if result %}risk-{{ result.risk_level|lower }}{% endif %}" id="riskLevelCard">
+                            <i class="bi bi-shield-exclamation risk-level-icon"></i>
+                            <div>
+                                <span class="risk-level-label">Risk Level</span>
+                                <span class="risk-level-value" id="riskLevelValue">{{ result.risk_level if result else '—' }}</span>
+                            </div>
+                        </div>
+
+                        <!-- Recommendation Card -->
+                        <div class="recommendation-card">
+                            <div class="panel-heading">
+                                <i class="bi bi-clipboard2-check-fill"></i>
+                                <h6>Recommendation</h6>
+                            </div>
+                            <p id="recommendationText">{{ result.recommendation if result else 'Your personalized recommendation will appear here after prediction.' }}</p>
+                            {% if result %}
+                            <ul class="recommendation-list" id="recommendationList">
+                                <li><i class="bi bi-check-circle-fill"></i> Predicted class: {{ result.prediction_label }}</li>
+                                <li><i class="bi bi-check-circle-fill"></i> Track glucose &amp; HbA1c trends regularly</li>
+                                <li><i class="bi bi-check-circle-fill"></i> Keep an active lifestyle</li>
+                            </ul>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+{% endblock %}

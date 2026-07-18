@@ -1,0 +1,48 @@
+{
+  "accuracy": 95.73,
+  "precision": 76.36,
+  "recall": 74.65,
+  "f1_score": 75.49,
+  "roc_auc": 96.19,
+  "train_size": 76916,
+  "test_size": 19230,
+  "n_features": 18,
+  "feature_names": [
+    "age",
+    "hypertension",
+    "heart_disease",
+    "bmi",
+    "HbA1c_level",
+    "blood_glucose_level",
+    "gender_Male",
+    "gender_Other",
+    "smoking_history_current",
+    "smoking_history_ever",
+    "smoking_history_former",
+    "smoking_history_never",
+    "smoking_history_not current",
+    "age_group_Young Adult",
+    "age_group_Adult",
+    "age_group_Middle Aged",
+    "age_group_Senior",
+    "age_group_Elderly"
+  ],
+  "confusion_matrix": [
+    [
+      17142,
+      392
+    ],
+    [
+      430,
+      1266
+    ]
+  ],
+  "dataset_summary": {
+    "total_records": 96146,
+    "average_age": 41.8,
+    "average_bmi": 27.3,
+    "diabetes_prevalence": 8.8,
+    "diabetic_count": 8482,
+    "non_diabetic_count": 87664
+  }
+}

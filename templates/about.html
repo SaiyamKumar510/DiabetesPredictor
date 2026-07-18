@@ -1,0 +1,201 @@
+{% extends "base.html" %}
+{% block title %}About | GlucoSense AI{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <span class="eyebrow"><i class="bi bi-info-circle-fill"></i> About the Project</span>
+        <h1 class="page-hero-title">Built to make risk legible, early</h1>
+        <p class="page-hero-subtitle">GlucoSense AI is an academic-grade diabetes prediction system, combining a clean clinical UI with a transparent machine learning core.</p>
+    </div>
+</section>
+
+<section class="about-section">
+    <div class="container">
+
+        <!-- ============ PROJECT DESCRIPTION ============ -->
+        <div class="row g-4 align-items-center mb-5">
+            <div class="col-lg-6 fade-up">
+                <span class="eyebrow"><i class="bi bi-journal-text"></i> The Project</span>
+                <h2>Why GlucoSense AI exists</h2>
+                <p class="about-lead">
+                    Type 2 diabetes often develops silently for years before diagnosis. GlucoSense AI
+                    exists to shorten that gap — turning routine biomarkers like glucose, HbA1c and
+                    BMI into an immediate, interpretable risk signal, so a conversation with a doctor
+                    can start earlier.
+                </p>
+                <p>
+                    The platform pairs a lightweight prediction engine with a full analytics layer,
+                    so a single user's result can always be read against the context of a much larger
+                    population.
+                </p>
+            </div>
+            <div class="col-lg-6 fade-up" data-delay="120">
+                <div class="glass-panel about-visual">
+                    <i class="bi bi-heart-pulse about-visual-icon"></i>
+                    <div class="about-visual-stats">
+                        <div><strong>100k+</strong><span>Records</span></div>
+                        <div><strong>8</strong><span>Biomarkers</span></div>
+                        <div><strong>95.7%</strong><span>Accuracy</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ DATASET INFORMATION ============ -->
+        <div class="section-heading fade-up">
+            <span class="eyebrow"><i class="bi bi-database-fill"></i> Dataset</span>
+            <h2>What the model learned from</h2>
+        </div>
+        <div class="row g-4 mb-5">
+            <div class="col-md-4">
+                <div class="glass-panel info-card fade-up">
+                    <i class="bi bi-collection-fill info-card-icon"></i>
+                    <h5>Diabetes Prediction Dataset</h5>
+                    <p>A de-identified clinical dataset combining demographic, lifestyle and lab measurements across a broad patient population.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="glass-panel info-card fade-up" data-delay="80">
+                    <i class="bi bi-ui-checks-grid info-card-icon"></i>
+                    <h5>8 Core Features</h5>
+                    <p>Gender, age, hypertension, heart disease, smoking history, BMI, HbA1c level and blood glucose level.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="glass-panel info-card fade-up" data-delay="160">
+                    <i class="bi bi-shield-check info-card-icon"></i>
+                    <h5>Cleaned &amp; Balanced</h5>
+                    <p>Preprocessed for missing values and class imbalance before training, validated with stratified splits.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ TECHNOLOGY STACK ============ -->
+        <div class="section-heading fade-up">
+            <span class="eyebrow"><i class="bi bi-stack"></i> Technology Stack</span>
+            <h2>What powers the dashboard</h2>
+        </div>
+        <div class="row g-3 mb-5">
+            <div class="col-6 col-md-3">
+                <div class="tech-chip glass-panel fade-up"><i class="bi bi-filetype-html"></i> HTML5</div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="tech-chip glass-panel fade-up" data-delay="40"><i class="bi bi-filetype-css"></i> CSS3</div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="tech-chip glass-panel fade-up" data-delay="80"><i class="bi bi-bootstrap-fill"></i> Bootstrap 5</div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="tech-chip glass-panel fade-up" data-delay="120"><i class="bi bi-filetype-js"></i> JavaScript</div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="tech-chip glass-panel fade-up" data-delay="160"><i class="bi bi-server"></i> Flask</div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="tech-chip glass-panel fade-up" data-delay="200"><i class="bi bi-diagram-3"></i> Scikit-Learn</div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="tech-chip glass-panel fade-up" data-delay="240"><i class="bi bi-graph-up"></i> Matplotlib / Seaborn</div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="tech-chip glass-panel fade-up" data-delay="280"><i class="bi bi-table"></i> Pandas</div>
+            </div>
+        </div>
+
+        <!-- ============ WORKFLOW TIMELINE ============ -->
+        <div class="section-heading fade-up">
+            <span class="eyebrow"><i class="bi bi-signpost-split-fill"></i> Workflow</span>
+            <h2>From raw data to live prediction</h2>
+        </div>
+        <div class="timeline mb-5">
+            <div class="timeline-item fade-up">
+                <div class="timeline-marker">1</div>
+                <div class="timeline-content glass-panel">
+                    <h6>Data Collection</h6>
+                    <p>Aggregate and de-identify clinical records covering demographics, lifestyle and lab values.</p>
+                </div>
+            </div>
+            <div class="timeline-item fade-up" data-delay="80">
+                <div class="timeline-marker">2</div>
+                <div class="timeline-content glass-panel">
+                    <h6>Preprocessing</h6>
+                    <p>Handle missing values, encode categorical fields, and scale numerical features.</p>
+                </div>
+            </div>
+            <div class="timeline-item fade-up" data-delay="160">
+                <div class="timeline-marker">3</div>
+                <div class="timeline-content glass-panel">
+                    <h6>Model Training</h6>
+                    <p>Train a Random Forest classifier (default hyperparameters, no cross-validation) on the SMOTE-balanced, scaled feature set.</p>
+                </div>
+            </div>
+            <div class="timeline-item fade-up" data-delay="240">
+                <div class="timeline-marker">4</div>
+                <div class="timeline-content glass-panel">
+                    <h6>Evaluation</h6>
+                    <p>Score accuracy, precision, recall, F1 and ROC AUC against a held-out test set.</p>
+                </div>
+            </div>
+            <div class="timeline-item fade-up" data-delay="320">
+                <div class="timeline-marker">5</div>
+                <div class="timeline-content glass-panel">
+                    <h6>Deployment</h6>
+                    <p>Serve predictions through a Flask API consumed by this dashboard in real time.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ DEVELOPER CARD ============ -->
+        <div class="section-heading fade-up">
+            <span class="eyebrow"><i class="bi bi-person-badge-fill"></i> Developer</span>
+            <h2>Behind the build</h2>
+        </div>
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-6">
+                <div class="glass-panel developer-card fade-up">
+                    <div class="developer-avatar"><i class="bi bi-person-fill"></i></div>
+                    <h5>Saiyam Kumar</h5>
+                    <h5>Full-Stack &amp; ML Developer</h5>
+                    <p class="developer-role">Designed and engineered GlucoSense AI end-to-end — dashboard, API and model.</p>
+                    <div class="developer-socials">
+                        <a href="https://github.com/SaiyamKumar510" aria-label="GitHub"><i class="bi bi-github"></i></a>
+                        <a href="https://www.linkedin.com/in/saiyam-kumar-0b8933324?utm_source=share_via&utm_content=profile&utm_medium=member_android" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                        <a href="https://x.com/SaiyamKumar18" aria-label="Twitter"><i class="bi-twitter-x"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============ FUTURE SCOPE ============ -->
+        <div class="section-heading fade-up">
+            <span class="eyebrow"><i class="bi bi-rocket-takeoff-fill"></i> Future Scope</span>
+            <h2>Where this goes next</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="glass-panel info-card fade-up">
+                    <i class="bi bi-smartwatch info-card-icon"></i>
+                    <h5>Wearable Integration</h5>
+                    <p>Pull continuous glucose monitor data automatically instead of manual entry.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="glass-panel info-card fade-up" data-delay="80">
+                    <i class="bi bi-translate info-card-icon"></i>
+                    <h5>Multilingual Support</h5>
+                    <p>Expand the interface to serve non-English-speaking patient populations.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="glass-panel info-card fade-up" data-delay="160">
+                    <i class="bi bi-graph-up-arrow info-card-icon"></i>
+                    <h5>Longitudinal Tracking</h5>
+                    <p>Track a patient's risk trend over time rather than a single point-in-time score.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+{% endblock %}
