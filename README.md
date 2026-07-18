@@ -39,18 +39,8 @@ static/
     img/performance/        Confusion matrix, ROC curve, feature importance
 ```
 
-## Running Locally
 
-```bash
-python -m venv venv
-source venv/bin/activate        # venv\Scripts\activate on Windows
-pip install -r requirements.txt
-python app.py
-```
-
-Then open `http://127.0.0.1:5000`.
-
-## Regenerating Charts & Metrics
+3# Regenerating Charts & Metrics
 
 If you retrain the model or update the dataset, regenerate every chart and
 the metrics file with:
